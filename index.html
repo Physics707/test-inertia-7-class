@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Тест: Явление инерции (7 класс)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['system-ui', 'ui-sans-serif', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            neonblue: '#22d3ee',
+            neondark: '#020617',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(34,211,238,0.18) 0, transparent 55%),
+        radial-gradient(circle at bottom, rgba(56,189,248,0.22) 0, transparent 60%),
+        #020617;
+      color: #e5e7eb;
+    }
+
+    .card {
+      box-shadow:
+        0 0 25px rgba(34, 211, 238, 0.4),
+        0 0 60px rgba(15, 23, 42, 0.9);
+    }
+
+    .neon-border {
+      box-shadow:
+        0 0 18px rgba(34, 211, 238, 0.7),
+        0 0 36px rgba(59, 130, 246, 0.6);
+    }
+
+    .btn-primary {
+      transition:
+        background-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.15s ease,
+        opacity 0.25s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      box-shadow: none !important;
+    }
+
+    .option-btn {
+      transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.15s ease;
+    }
+
+    .option-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .option-selected {
+      border-color: rgba(34, 211, 238, 0.95);
+      background-color: rgba(15, 118, 110, 0.35);
+      box-shadow:
+        0 0 16px rgba(34, 211, 238, 0.9),
+        0 0 30px rgba(59, 130, 246, 0.7);
+    }
+
+    .timer-pulse {
+      box-shadow:
+        0 0 12px rgba(248, 250, 252, 0.7),
+        0 0 30px rgba(52, 211, 153, 0.6);
+    }
+
+    .pill {
+      box-shadow:
+        0 0 12px rgba(34, 211, 238, 0.8),
+        0 0 30px rgba(59, 130, 246, 0.7);
+    }
+
+    .hidden-section {
+      display: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <div class="min-h-screen flex items-center justify-center px-4 py-6">
+    <div class="w-full max-w-xl md:max-w-2xl">
+      <div class="card rounded-3xl border border-cyan-400/60 bg-slate-900/80 backdrop-blur-md px-4 sm:px-6 md:px-8 py-5 sm:py-6 md:py-8">
+        <!-- HEADER -->
+        <header class="mb-5 md:mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-cyan-300 tracking-tight">
+                Тест: Явление инерции
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-300/80 mt-1">
+                7 класс • 10 вопросов • время: 1,5 минуты на вопрос
+              </p>
+            </div>
+            <div class="pill inline-flex items-center gap-2 rounded-full border border-cyan-400/80 bg-cyan-500/10 px-3 py-1">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-[11px] uppercase tracking-[0.18em] text-cyan-100">
+                Неоновый режим
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <!-- SCREEN: START -->
+        <section id="screen-start">
+          <div class="space-y-4">
+            <div class="rounded-2xl border border-cyan-500/40 bg-slate-900/70 px-4 py-3 sm:px-5 sm:py-4">
+              <p class="text-xs sm:text-sm text-slate-200">
+                <span class="text-slate-400">Учитель физики:</span>
+                <span class="font-semibold text-cyan-300"> Кунгозин Даулет Багдашұлы</span>
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label for="studentName" class="block text-xs sm:text-sm text-slate-200 mb-1">
+                  Фамилия, имя учащегося
+                </label>
+                <input
+                  id="studentName"
+                  type="text"
+                  placeholder=" "
+                  class="w-full rounded-xl border border-cyan-500/40 bg-slate-900/70 px-3 py-2 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/80 focus:border-cyan-300"
+                />
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <div class="flex-1">
+                  <label for="classSelect" class="block text-xs sm:text-sm text-slate-200 mb-1">
+                    Класс
+                  </label>
+                  <select
+                    id="classSelect"
+                    class="w-full rounded-xl border border-cyan-500/40 bg-slate-900/70 px-3 py-2 text-sm text-slate-50 focus:outline-none focus:ring-2 focus:ring-cyan-400/80 focus:border-cyan-300"
+                  >
+                    <option value="">Выберите класс</option>
+                    <option value="7К">7К</option>
+                    <option value="7О">7О</option>
+                  </select>
+                </div>
+                <div class="flex-1">
+                  <label for="variantSelect" class="block text-xs sm:text-sm text-slate-200 mb-1">
+                    Вариант
+                  </label>
+                  <select
+                    id="variantSelect"
+                    class="w-full rounded-xl border border-cyan-500/40 bg-slate-900/70 px-3 py-2 text-sm text-slate-50 focus:outline-none focus:ring-2 focus:ring-cyan-400/80 focus:border-cyan-300"
+                  >
+                    <option value="">Выберите вариант</option>
+                    <option value="1">Вариант 1</option>
+                    <option value="2">Вариант 2</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+              <button
+                id="btnToDisclaimer"
+                class="btn-primary neon-border rounded-2xl bg-cyan-500/90 px-5 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-400/90"
+              >
+                Далее
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN: DISCLAIMER -->
+        <section id="screen-disclaimer" class="hidden-section">
+          <div class="space-y-4">
+            <div class="rounded-2xl border border-cyan-500/40 bg-slate-900/80 px-4 py-3 sm:px-5 sm:py-4">
+              <h2 class="text-sm sm:text-base font-semibold text-cyan-300 mb-2">
+                Дисклеймер и правила прохождения теста
+              </h2>
+              <ul class="list-disc list-inside text-xs sm:text-sm text-slate-200 space-y-1">
+                <li>На каждый вопрос отводится <span class="font-semibold text-emerald-300">1,5 минуты</span>.</li>
+                <li>Нельзя сворачивать вкладку, переходить в другие приложения или обновлять страницу.</li>
+                <li>При срабатывании системы античитинга тест автоматически завершится и попытка засчитается.</li>
+                <li>Правильные и неправильные ответы во время теста <span class="font-semibold">не показываются</span>.</li>
+                <li>Назад вернуться нельзя, пересдавать тест после завершения нельзя.</li>
+              </ul>
+            </div>
+
+            <div class="flex justify-between items-center pt-1">
+              <div class="text-[10px] sm:text-xs text-slate-400">
+                Нажимая «Начать тест», вы подтверждаете, что ознакомлены с правилами.
+              </div>
+              <button
+                id="btnStartTest"
+                class="btn-primary neon-border rounded-2xl bg-emerald-400/90 px-5 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-300/90"
+              >
+                Начать тест
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN: QUIZ -->
+        <section id="screen-quiz" class="hidden-section">
+          <div class="space-y-4">
+            <!-- Верхняя полоска: прогресс + таймер -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div class="inline-flex items-center gap-2 rounded-full border border-cyan-500/60 bg-slate-900/80 px-3 py-1">
+                <span class="text-[11px] uppercase tracking-[0.18em] text-slate-300/90">
+                  Вопрос <span id="questionIndexLabel" class="text-cyan-300">1</span> / <span id="questionTotalLabel">10</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] uppercase tracking-[0.18em] text-slate-400">
+                  Осталось времени
+                </span>
+                <div
+                  id="timerBox"
+                  class="timer-pulse inline-flex items-center justify-center rounded-full border border-emerald-400/80 bg-slate-900/90 px-3 py-1"
+                >
+                  <span
+                    id="timerLabel"
+                    class="font-mono text-xs sm:text-sm font-semibold text-emerald-300"
+                  >
+                    01:30
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Вопрос -->
+            <div class="rounded-2xl border border-cyan-500/60 bg-slate-900/80 px-4 py-3 sm:px-5 sm:py-4">
+              <p id="questionText" class="text-sm sm:text-base text-slate-50">
+                Текст вопроса
+              </p>
+            </div>
+
+            <!-- Варианты / поле ввода -->
+            <div id="optionsContainer" class="space-y-2">
+              <!-- кнопки вариантов или поле ввода для чисел -->
+            </div>
+
+            <!-- Кнопка "Далее" -->
+            <div class="pt-2 flex justify-end">
+              <button
+                id="btnNext"
+                class="btn-primary rounded-2xl bg-cyan-500/90 px-5 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-400/90 btn-disabled"
+                disabled
+              >
+                Далее
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN: RESULT -->
+        <section id="screen-result" class="hidden-section">
+          <div class="space-y-4">
+            <div class="rounded-2xl border border-emerald-400/60 bg-slate-900/80 px-4 py-3 sm:px-5 sm:py-4">
+              <h2 class="text-sm sm:text-base font-semibold text-emerald-300 mb-1">
+                Результаты теста
+              </h2>
+              <p id="resultMessage" class="text-xs sm:text-sm text-slate-100 mb-2"></p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-200 mt-2">
+                <div>
+                  <span class="text-slate-400">ФИ учащегося:</span>
+                  <div id="resultName" class="font-semibold text-cyan-300 break-words"></div>
+                </div>
+                <div>
+                  <span class="text-slate-400">Класс:</span>
+                  <div id="resultClass" class="font-semibold text-cyan-300"></div>
+                </div>
+                <div>
+                  <span class="text-slate-400">Вариант:</span>
+                  <div id="resultVariant" class="font-semibold text-cyan-300"></div>
+                </div>
+                <div>
+                  <span class="text-slate-400">Баллы:</span>
+                  <div id="resultScore" class="font-semibold text-emerald-300"></div>
+                </div>
+                <div>
+                  <span class="text-slate-400">Попытка:</span>
+                  <div id="resultAttempt" class="font-semibold text-amber-300"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-cyan-500/40 bg-slate-900/80 px-4 py-3 sm:px-5 sm:py-4">
+              <p class="text-[11px] sm:text-xs text-slate-400">
+                Повторное прохождение теста в рамках одной загрузки страницы не предусмотрено.
+                Для новой попытки обновите страницу по решению учителя.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- ДАННЫЕ ВОПРОСОВ ----------
+
+    /**
+     * type: "choice" | "numeric"
+     * Для choice:
+     *   options: [string, ...]
+     *   correctIndex: number
+     * Для numeric:
+     *   correctNumeric: number
+     */
+    const variants = {
+      1: [
+        {
+          type: "choice",
+          question: "Что называют явлением инерции?",
+          options: [
+            "Свойство тел притягиваться к Земле",
+            "Свойство тел сохранять скорость (состояние покоя или равномерного прямолинейного движения), если на них не действуют другие тела",
+            "Свойство тел изменять скорость при действии силы",
+            "Свойство тел излучать свет"
+          ],
+          correctIndex: 1
+        },
+        {
+          type: "choice",
+          question: "Автобус резко трогается с места. Пассажир отбрасывается назад. Это проявление:",
+          options: [
+            "Электрических сил",
+            "Силы тяжести",
+            "Явления инерции тел",
+            "Теплового расширения"
+          ],
+          correctIndex: 2
+        },
+        {
+          type: "choice",
+          question: "В каком случае проявляется инерция?",
+          options: [
+            "Лёд тает в стакане с водой",
+            "Книга продолжает скользить по столу, даже когда толчок уже прекращён",
+            "Вода закипает при нагревании",
+            "Металл ржавеет на воздухе"
+          ],
+          correctIndex: 1
+        },
+        {
+          type: "choice",
+          question: "Какой из тел обладает наибольшей инерцией?",
+          options: [
+            "Футбольный мяч",
+            "Шариковая ручка",
+            "Грузовик, нагруженный песком",
+            "Пустая пластмассовая бутылка"
+          ],
+          correctIndex: 2
+        },
+        {
+          type: "choice",
+          question: "Почему в автомобиле необходимы ремни безопасности?",
+          options: [
+            "Чтобы водителю было удобнее сидеть",
+            "Чтобы уменьшить силу тяжести",
+            "Чтобы уменьшить трение шин о дорогу",
+            "Чтобы при резком торможении тело человека по инерции не продолжало двигаться вперёд и не получило травмы"
+          ],
+          correctIndex: 3
+        },
+        {
+          type: "choice",
+          question: "Автобус резко тормозит. Пассажиры наклоняются вперёд, потому что:",
+          options: [
+            "На них перестаёт действовать сила тяжести",
+            "На них начинает действовать сила трения",
+            "По инерции их тела стремятся сохранить состояние движения",
+            "Масса пассажиров уменьшается"
+          ],
+          correctIndex: 2
+        },
+        {
+          type: "choice",
+          question: "Как связаны масса тела и его инерция?",
+          options: [
+            "Чем больше масса тела, тем меньше его инерция",
+            "Масса и инерция никак не связаны",
+            "Чем больше масса тела, тем больше его инерция",
+            "Чем меньше масса тела, тем сложнее изменить его скорость"
+          ],
+          correctIndex: 2
+        },
+        {
+          type: "choice",
+          question: "Выберите верное утверждение об инерции:",
+          options: [
+            "Инерция существует только у живых существ",
+            "Инерция — это свойство тел изменять направление движения без действия сил",
+            "Инерция — это свойство тел сохранять своё состояние движения или покоя при отсутствии действия других тел",
+            "Инерция наблюдается только в космосе"
+          ],
+          correctIndex: 2
+        },
+        {
+          type: "numeric",
+          question:
+            "Рассмотрим примеры: (1) монета падает в стакан, если резко выдернуть карточку из-под неё; (2) пассажир наклоняется вперёд при торможении автобуса; (3) лодка продолжает двигаться после того, как гребец перестал грести; (4) лампочка светится некоторое время после выключения.\nСколько из этих примеров связаны с явлением инерции тел?",
+          correctNumeric: 3
+        },
+        {
+          type: "numeric",
+          question:
+            "Из четырёх высказываний только некоторое количество верны.\n(1) Инерция проявляется и у движущихся, и у покоящихся тел.\n(2) Чем больше масса тела, тем сложнее изменить его скорость.\n(3) Инерция означает, что тело никогда не меняет скорость.\n(4) В космосе инерция тел проявляется особенно наглядно.\nСколько верных утверждений приведено?",
+          correctNumeric: 3
+        }
+      ],
+      2: [
+        {
+          type: "choice",
+          question: "Какая формулировка лучше всего описывает явление инерции?",
+          options: [
+            "Свойство тел электризоваться при трении",
+            "Свойство тел сохранять состояние покоя или равномерного прямолинейного движения при отсутствии действия других тел",
+            "Свойство тел превращать энергию в тепло",
+            "Свойство тел притягиваться к Земле"
+          ],
+          correctIndex: 1
+        },
+        {
+          type: "choice",
+          question: "Мяч катится по горизонтальному полу и постепенно останавливается. Почему он не движется бесконечно долго?",
+          options: [
+            "Инерция исчезает при движении",
+            "На мяч действует сила трения, уменьшающая скорость движения",
+            "Масса мяча становится равной нулю",
+            "Сила тяжести прекращает действовать"
+          ],
+          correctIndex: 1
+        },
+        {
+          type: "choice",
+          question: "Где ярко проявляется инерция тела?",
+          options: [
+            "Человек по инерции продолжает двигаться вперёд при резком торможении поезда",
+            "Вода испаряется с поверхности лужи",
+            "Металл плавится при высокой температуре",
+            "Соль растворяется в воде"
+          ],
+          correctIndex: 0
+        },
+        {
+          type: "choice",
+          question: "Какое утверждение верно?",
+          options: [
+            "Инерция проявляется только у больших тел",
+            "Инерция проявляется только у маленьких тел",
+            "Любое тело обладает инерцией",
+            "Только жидкие тела обладают инерцией"
+          ],
+          correctIndex: 2
+        },
+        {
+          type: "choice",
+          question: "Почему тяжёлый груз сложнее сдвинуть с места, чем лёгкий?",
+          options: [
+            "У тяжёлого груза меньше инерция",
+            "У тяжёлого груза больше инерция",
+            "На тяжёлый груз не действует сила трения",
+            "У лёгкого груза нет инерции"
+          ],
+          correctIndex: 1
+        },
+        {
+          type: "choice",
+          question:
+            "Учитель резко ударяет по столу по верхнему кирпичу из вертикальной стопки. Верхний кирпич отлетает, а нижний почти не сдвигается. Это пример:",
+          options: [
+            "Исключительно действия силы тяжести",
+            "Явления инерции тел",
+            "Тепловых явлений",
+            "Электромагнитных явлений"
+          ],
+          correctIndex: 1
+        },
+        {
+          type: "choice",
+          question: "Какое из утверждений об инерции неверно?",
+          options: [
+            "Инерция есть у всех тел",
+            "Инерция связана с массой тела",
+            "Благодаря инерции тело может продолжать движение без действия сил",
+            "Из-за инерции тело не может изменить скорость даже при действии силы"
+          ],
+          correctIndex: 3
+        },
+        {
+          type: "choice",
+          question:
+            "Тело массой m движется равномерно и прямолинейно. Можно ли сказать, что на него действуют силы?",
+          options: [
+            "Нет, раз тело движется, сил нет",
+            "Да, обязательно действует только сила тяжести",
+            "Может быть, силы действуют, но их равнодействующая равна нулю, поэтому скорость не меняется",
+            "Всегда действует только сила трения"
+          ],
+          correctIndex: 2
+        },
+        {
+          type: "numeric",
+          question:
+            "Рассмотрим примеры: (1) карандаш падает со стола при толчке; (2) шарик продолжает катиться по полу после толчка; (3) лёд тает на солнце; (4) камень лежит на земле; (5) вагон поезда равномерно движется по прямому участку пути.\nСколько из этих примеров связаны с проявлением инерции тел?",
+          correctNumeric: 4
+        },
+        {
+          type: "numeric",
+          question:
+            "Из четырёх высказываний выберите верные.\n(1) Чем больше масса тела, тем труднее изменить его скорость.\n(2) Инерция — это свойство только покоящихся тел.\n(3) Тело по инерции может двигаться, даже когда на него не действует сила.\n(4) Инерция тел учитывается при проектировании ремней безопасности в автомобиле.\nСколько утверждений верны?",
+          correctNumeric: 3
+        }
+      ]
+    };
+
+    // ---------- СОСТОЯНИЕ ТЕСТА ----------
+    const studentNameInput = document.getElementById("studentName");
+    const classSelect = document.getElementById("classSelect");
+    const variantSelect = document.getElementById("variantSelect");
+
+    const screenStart = document.getElementById("screen-start");
+    const screenDisclaimer = document.getElementById("screen-disclaimer");
+    const screenQuiz = document.getElementById("screen-quiz");
+    const screenResult = document.getElementById("screen-result");
+
+    const btnToDisclaimer = document.getElementById("btnToDisclaimer");
+    const btnStartTest = document.getElementById("btnStartTest");
+    const btnNext = document.getElementById("btnNext");
+
+    const questionTextEl = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const questionIndexLabel = document.getElementById("questionIndexLabel");
+    const questionTotalLabel = document.getElementById("questionTotalLabel");
+    const timerLabel = document.getElementById("timerLabel");
+    const timerBox = document.getElementById("timerBox");
+
+    const resultMessage = document.getElementById("resultMessage");
+    const resultName = document.getElementById("resultName");
+    const resultClass = document.getElementById("resultClass");
+    const resultVariant = document.getElementById("resultVariant");
+    const resultScore = document.getElementById("resultScore");
+    const resultAttempt = document.getElementById("resultAttempt");
+
+    const QUESTION_TIME_SEC = 90; // 1,5 минуты
+    let currentVariant = null;
+    let questions = [];
+    let currentIndex = 0;
+    let selectedChoiceIndex = null;
+    let currentNumericValue = "";
+    let answers = [];
+    let timerId = null;
+    let timeLeft = QUESTION_TIME_SEC;
+    let quizInProgress = false;
+    let antiCheatTriggered = false;
+    let attemptCount = 0;
+    let finished = false;
+    let finishReason = "Тест завершён";
+
+    // ---------- УТИЛИТЫ ----------
+    function showSection(section) {
+      [screenStart, screenDisclaimer, screenQuiz, screenResult].forEach((el) => {
+        el.classList.add("hidden-section");
+      });
+      section.classList.remove("hidden-section");
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function setNextEnabled(enabled) {
+      if (enabled) {
+        btnNext.disabled = false;
+        btnNext.classList.remove("btn-disabled");
+        btnNext.classList.add("neon-border");
+      } else {
+        btnNext.disabled = true;
+        btnNext.classList.add("btn-disabled");
+        btnNext.classList.remove("neon-border");
+      }
+    }
+
+    function clearTimer() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startTimer() {
+      clearTimer();
+      timeLeft = QUESTION_TIME_SEC;
+      timerLabel.textContent = formatTime(timeLeft);
+      timerId = setInterval(() => {
+        timeLeft--;
+        if (timeLeft < 0) {
+          clearTimer();
+          onTimeExpired();
+        } else {
+          timerLabel.textContent = formatTime(timeLeft);
+          // Подсветка, если мало времени
+          if (timeLeft <= 10) {
+            timerBox.classList.add("border-red-400", "text-red-300");
+          } else {
+            timerBox.classList.remove("border-red-400", "text-red-300");
+          }
+        }
+      }, 1000);
+    }
+
+    // ---------- РЕНДЕР ВОПРОСА ----------
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      questionIndexLabel.textContent = String(currentIndex + 1);
+      questionTotalLabel.textContent = String(questions.length);
+      questionTextEl.textContent = "";
+      questionTextEl.textContent = q.question;
+
+      optionsContainer.innerHTML = "";
+      selectedChoiceIndex = null;
+      currentNumericValue = "";
+      setNextEnabled(false);
+
+      if (q.type === "choice") {
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className =
+            "option-btn w-full text-left rounded-2xl border border-cyan-500/40 bg-slate-900/80 px-3 py-2 text-xs sm:text-sm text-slate-100";
+          btn.textContent = optText;
+          btn.addEventListener("click", () => {
+            selectedChoiceIndex = idx;
+            // Снимаем выделение со всех
+            const all = optionsContainer.querySelectorAll("button");
+            all.forEach((b) => b.classList.remove("option-selected"));
+            btn.classList.add("option-selected");
+            setNextEnabled(true);
+          });
+          optionsContainer.appendChild(btn);
+        });
+      } else if (q.type === "numeric") {
+        const wrapper = document.createElement("div");
+        wrapper.className = "space-y-1";
+
+        const label = document.createElement("p");
+        label.className = "text-xs sm:text-sm text-slate-200";
+        label.textContent = "Введите ответ числом (без единиц):";
+        wrapper.appendChild(label);
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.inputMode = "decimal";
+        input.placeholder = "Например: 3";
+        input.className =
+          "w-full rounded-2xl border border-cyan-500/50 bg-slate-900/80 px-3 py-2 text-sm text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/80 focus:border-cyan-300";
+        input.addEventListener("input", () => {
+          currentNumericValue = input.value.trim();
+          setNextEnabled(currentNumericValue.length > 0);
+        });
+
+        wrapper.appendChild(input);
+        optionsContainer.appendChild(wrapper);
+      }
+
+      startTimer();
+    }
+
+    // ---------- ОБРАБОТКА ВОПРОСОВ ----------
+    function saveAnswer() {
+      const q = questions[currentIndex];
+      if (q.type === "choice") {
+        answers[currentIndex] =
+          selectedChoiceIndex !== null ? selectedChoiceIndex : null;
+      } else if (q.type === "numeric") {
+        answers[currentIndex] = currentNumericValue || null;
+      }
+    }
+
+    function goToNextQuestion() {
+      saveAnswer();
+      currentIndex++;
+      if (currentIndex >= questions.length) {
+        finishReason = finished ? finishReason : "Тест пройден до конца";
+        endTest(false);
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function onTimeExpired() {
+      // Время вышло, ответ не сохраняем (останется null)
+      goToNextQuestion();
+    }
+
+    // ---------- ПОДСЧЁТ РЕЗУЛЬТАТА ----------
+    function calculateScore() {
+      let score = 0;
+      questions.forEach((q, idx) => {
+        const ans = answers[idx];
+        if (q.type === "choice") {
+          if (ans !== null && ans === q.correctIndex) {
+            score++;
+          }
+        } else if (q.type === "numeric") {
+          if (ans !== null) {
+            const userVal = parseFloat(
+              String(ans).replace(",", ".")
+            );
+            if (!Number.isNaN(userVal)) {
+              // Так как ответы целые, сравниваем строго
+              if (Math.abs(userVal - q.correctNumeric) < 1e-6) {
+                score++;
+              }
+            }
+          }
+        }
+      });
+      return score;
+    }
+
+    // ---------- ЗАВЕРШЕНИЕ ТЕСТА ----------
+    function endTest(fromAntiCheat) {
+      if (finished) return;
+      finished = true;
+      quizInProgress = false;
+      clearTimer();
+      if (fromAntiCheat) {
+        finishReason =
+          "Тест завершён системой античитинга: вкладка/окно были свернуты или сменены во время прохождения.";
+      }
+      const score = calculateScore();
+
+      resultName.textContent = studentNameInput.value.trim() || "—";
+      resultClass.textContent = classSelect.value || "—";
+      resultVariant.textContent = currentVariant ? `Вариант ${currentVariant}` : "—";
+      resultScore.textContent = `${score} из ${questions.length}`;
+      resultAttempt.textContent = String(attemptCount);
+
+      resultMessage.textContent = finishReason;
+
+      // Блокируем кнопки
+      btnNext.disabled = true;
+      btnNext.classList.add("btn-disabled");
+      btnNext.classList.remove("neon-border");
+
+      showSection(screenResult);
+    }
+
+    // ---------- ОБРАБОТКА АНТИЧИТИНГА ----------
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && quizInProgress && !antiCheatTriggered) {
+        antiCheatTriggered = true;
+        endTest(true);
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (quizInProgress && !antiCheatTriggered) {
+        antiCheatTriggered = true;
+        endTest(true);
+      }
+    });
+
+    // ---------- ОБРАБОТЧИКИ КНОПОК ----------
+    btnToDisclaimer.addEventListener("click", () => {
+      const name = studentNameInput.value.trim();
+      const cls = classSelect.value;
+      const variant = variantSelect.value;
+
+      if (!name || !cls || !variant) {
+        alert("Пожалуйста, заполните ФИО, выберите класс и вариант.");
+        return;
+      }
+
+      if (attemptCount > 0) {
+        alert("Попытка уже была использована. Обновите страницу для нового теста по решению учителя.");
+        return;
+      }
+
+      currentVariant = variant;
+      showSection(screenDisclaimer);
+    });
+
+    btnStartTest.addEventListener("click", () => {
+      if (!currentVariant) {
+        alert("Не выбран вариант теста.");
+        return;
+      }
+      attemptCount = 1;
+      quizInProgress = true;
+      finished = false;
+      antiCheatTriggered = false;
+      currentIndex = 0;
+      answers = [];
+      questions = variants[currentVariant].slice(); // копия
+      showSection(screenQuiz);
+      renderQuestion();
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (btnNext.disabled) return;
+      goToNextQuestion();
+    });
+  </script>
+</body>
+</html>
